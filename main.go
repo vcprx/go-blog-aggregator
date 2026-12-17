@@ -44,6 +44,8 @@ func main() {
 
 	c.register("agg", handlerAggregate)
 
+	c.register("addfeed", handlerAddFeed)
+
 	args := os.Args
 
 	if len(args) < 2 {

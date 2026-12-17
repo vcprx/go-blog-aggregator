@@ -42,6 +42,15 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 	return i, err
 }
 
+const deleteUsers = `-- name: DeleteUsers :exec
+DELETE FROM users
+`
+
+func (q *Queries) DeleteUsers(ctx context.Context) error {
+	_, err := q.db.ExecContext(ctx, deleteUsers)
+	return err
+}
+
 const getUser = `-- name: GetUser :one
 SELECT id, created_at, updated_at, name FROM users WHERE name = $1 LIMIT 1
 `
@@ -88,13 +97,4 @@ func (q *Queries) GetUsers(ctx context.Context) ([]User, error) {
 		return nil, err
 	}
 	return items, nil
-}
-
-const truncateUser = `-- name: TruncateUser :exec
-TRUNCATE TABLE users
-`
-
-func (q *Queries) TruncateUser(ctx context.Context) error {
-	_, err := q.db.ExecContext(ctx, truncateUser)
-	return err
 }

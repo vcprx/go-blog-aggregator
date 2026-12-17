@@ -9,5 +9,5 @@ RETURNING *;
 -- name: GetUser :one
 SELECT * FROM users WHERE name = $1 LIMIT 1;
 
--- name: TruncateUser :exec
-TRUNCATE TABLE users;
+-- name: DeleteUsers :exec
+DELETE FROM users;

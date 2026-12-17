@@ -78,7 +78,7 @@ func handlerRegister(s *state, cmd command) error {
 }
 
 func handlerReset(s *state, cmd command) error {
-	if err := s.DB.TruncateUser(context.Background()); err != nil {
+	if err := s.DB.DeleteUsers(context.Background()); err != nil {
 		return err
 	}
 
