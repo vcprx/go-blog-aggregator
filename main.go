@@ -45,6 +45,7 @@ func main() {
 	c.register("agg", handlerAggregate)
 
 	c.register("addfeed", handlerAddFeed)
+	c.register("feeds", handlerFeeds)
 
 	args := os.Args
 

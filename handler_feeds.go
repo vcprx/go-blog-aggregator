@@ -40,3 +40,19 @@ func handlerAddFeed(s *state, cmd command) error {
 
 	return nil
 }
+
+func handlerFeeds(s *state, cmd command) error {
+	feeds, err := s.DB.GetFeedsWithUser(context.Background())
+
+	if err != nil {
+		return err
+	}
+
+	for _, feed := range feeds {
+		fmt.Println("Feed name: " + feed.Name)
+		fmt.Println("Feed url: " + feed.Url)
+		fmt.Println("Feed created by: " + feed.Username)
+	}
+
+	return nil
+}
