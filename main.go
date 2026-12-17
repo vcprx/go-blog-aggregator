@@ -42,6 +42,8 @@ func main() {
 	c.register("register", handlerRegister)
 	c.register("users", handlerUsers)
 
+	c.register("agg", handlerAggregate)
+
 	args := os.Args
 
 	if len(args) < 2 {
