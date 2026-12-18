@@ -49,6 +49,7 @@ func main() {
 
 	c.register("follow", authed(handlerFollow))
 	c.register("following", authed(handlerFollowing))
+	c.register("unfollow", authed(handlerUnfollow))
 
 	args := os.Args
 

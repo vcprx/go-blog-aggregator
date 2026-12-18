@@ -55,3 +55,26 @@ func handlerFollowing(s *state, cmd command, user database.User) error {
 
 	return nil
 }
+
+func handlerUnfollow(s *state, cmd command, user database.User) error {
+	if len(cmd.Args) == 0 {
+		return errors.New("Missing arguments: <feed-url>")
+	}
+
+	feed, err := s.DB.GetFeedByUrl(context.Background(), cmd.Args[0])
+
+	if err != nil {
+		return err
+	}
+
+	params := database.DeleteFeedFollowParams{
+		UserID: user.ID,
+		FeedID: feed.ID,
+	}
+
+	if err := s.DB.DeleteFeedFollow(context.Background(), params); err != nil {
+		return err
+	}
+
+	return nil
+}
