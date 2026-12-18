@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
@@ -10,6 +11,10 @@ import (
 )
 
 func handlerAddFeed(s *state, cmd command, user database.User) error {
+	if len(cmd.Args) < 2 {
+		return errors.New("Missing arguments: <feed-name> <feed-url>")
+	}
+
 	feedParams := database.CreateFeedParams{
 		ID:        uuid.New(),
 		Name:      cmd.Args[0],
