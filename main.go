@@ -51,6 +51,8 @@ func main() {
 	c.register("following", authed(handlerFollowing))
 	c.register("unfollow", authed(handlerUnfollow))
 
+	c.register("browse", authed(handlerBrowse))
+
 	args := os.Args
 
 	if len(args) < 2 {

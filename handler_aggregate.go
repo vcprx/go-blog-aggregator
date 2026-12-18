@@ -5,6 +5,11 @@ import (
 	"errors"
 	"fmt"
 	"time"
+
+	"github.com/google/uuid"
+	"github.com/lib/pq"
+	"github.com/lib/pq/pqerror"
+	"github.com/vcprx/go-blog-aggregator/internal/database"
 )
 
 func handlerAggregate(s *state, cmd command) error {
@@ -49,7 +54,28 @@ func scrapeFeeds(s *state) error {
 	}
 
 	for _, item := range feed.Channel.Item {
-		fmt.Printf(" - %s\n", item.Title)
+
+		params := database.CreatePostParams{
+			ID:          uuid.New(),
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+			Title:       item.Title,
+			Url:         item.Link,
+			Description: item.Description,
+			FeedID:      nextFeed.ID,
+		}
+
+		post, err := s.DB.CreatePost(context.Background(), params)
+
+		if err != nil {
+			if pq.As(err, pqerror.UniqueViolation) != nil {
+				continue
+			} else {
+				fmt.Errorf("Error on creating a post: %v", err)
+			}
+		}
+
+		fmt.Printf("Created a post: %s\n", post.Title)
 	}
 
 	return nil
