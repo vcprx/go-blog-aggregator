@@ -21,7 +21,7 @@ func handlerAddFeed(s *state, cmd command) error {
 		return err
 	}
 
-	params := database.CreateFeedParams{
+	feedParams := database.CreateFeedParams{
 		ID:        uuid.New(),
 		Name:      cmd.Args[0],
 		Url:       cmd.Args[1],
@@ -30,10 +30,24 @@ func handlerAddFeed(s *state, cmd command) error {
 		UpdatedAt: time.Now(),
 	}
 
-	feed, err := s.DB.CreateFeed(context.Background(), params)
+	feed, feedErr := s.DB.CreateFeed(context.Background(), feedParams)
 
-	if err != nil {
-		return err
+	if feedErr != nil {
+		return feedErr
+	}
+
+	followParams := database.CreateFeedFollowParams{
+		ID:        uuid.New(),
+		CreatedAt: time.Now(),
+		UpdatedAt: time.Now(),
+		UserID:    user.ID,
+		FeedID:    feed.ID,
+	}
+
+	_, followErr := s.DB.CreateFeedFollow(context.Background(), followParams)
+
+	if followErr != nil {
+		return followErr
 	}
 
 	fmt.Println(feed)

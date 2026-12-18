@@ -47,6 +47,9 @@ func main() {
 	c.register("addfeed", handlerAddFeed)
 	c.register("feeds", handlerFeeds)
 
+	c.register("follow", handlerFollow)
+	c.register("following", handlerFollowing)
+
 	args := os.Args
 
 	if len(args) < 2 {
