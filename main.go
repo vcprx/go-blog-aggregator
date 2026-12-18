@@ -44,11 +44,11 @@ func main() {
 
 	c.register("agg", handlerAggregate)
 
-	c.register("addfeed", handlerAddFeed)
+	c.register("addfeed", authed(handlerAddFeed))
 	c.register("feeds", handlerFeeds)
 
-	c.register("follow", handlerFollow)
-	c.register("following", handlerFollowing)
+	c.register("follow", authed(handlerFollow))
+	c.register("following", authed(handlerFollowing))
 
 	args := os.Args
 

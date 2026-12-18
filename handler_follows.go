@@ -10,18 +10,12 @@ import (
 	"github.com/vcprx/go-blog-aggregator/internal/database"
 )
 
-func handlerFollow(s *state, cmd command) error {
+func handlerFollow(s *state, cmd command, user database.User) error {
 	if len(cmd.Args) == 0 {
 		return errors.New("Missing arguments: <feed-url>")
 	}
 
 	feed, err := s.DB.GetFeedByUrl(context.Background(), cmd.Args[0])
-
-	if err != nil {
-		return err
-	}
-
-	user, err := s.DB.GetUser(context.Background(), s.Config.CurrentUserName)
 
 	if err != nil {
 		return err
@@ -46,8 +40,8 @@ func handlerFollow(s *state, cmd command) error {
 	return nil
 }
 
-func handlerFollowing(s *state, cmd command) error {
-	follows, err := s.DB.GetFeedFollowsForUser(context.Background(), s.Config.CurrentUserName)
+func handlerFollowing(s *state, cmd command, user database.User) error {
+	follows, err := s.DB.GetFeedFollowsForUser(context.Background(), user.ID)
 
 	if err != nil {
 		return err

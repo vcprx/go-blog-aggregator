@@ -18,11 +18,9 @@ ON users.id = inserted_feed_follow.user_id;
 -- name: GetFeedFollowsForUser :many
 SELECT
   feed_follows.*,
-  u1.name AS follower_name,
-  u2.name AS owner_name,
+  users.name AS owner_name,
   feeds.name AS feed_name
 FROM feed_follows
-INNER JOIN users as u1 ON u1.id = feed_follows.user_id
 INNER JOIN feeds ON feeds.id = feed_follows.feed_id
-INNER JOIN users as u2 ON u2.id = feeds.user_id
-WHERE u1.name = $1;
+INNER JOIN users as users ON users.id = feeds.user_id
+WHERE feed_follows.user_id = $1;

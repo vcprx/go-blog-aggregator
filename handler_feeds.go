@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"time"
 
@@ -10,17 +9,7 @@ import (
 	"github.com/vcprx/go-blog-aggregator/internal/database"
 )
 
-func handlerAddFeed(s *state, cmd command) error {
-	if len(cmd.Args) < 2 {
-		return errors.New("Missing arguments: <feed-name> <feed-url>")
-	}
-
-	user, err := s.DB.GetUser(context.Background(), s.Config.CurrentUserName)
-
-	if err != nil {
-		return err
-	}
-
+func handlerAddFeed(s *state, cmd command, user database.User) error {
 	feedParams := database.CreateFeedParams{
 		ID:        uuid.New(),
 		Name:      cmd.Args[0],

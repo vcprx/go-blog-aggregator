@@ -70,26 +70,28 @@ func (q *Queries) CreateFeedFollow(ctx context.Context, arg CreateFeedFollowPara
 }
 
 const getFeedFollowsForUser = `-- name: GetFeedFollowsForUser :many
-SELECT feed_follows.id, feed_follows.created_at, feed_follows.updated_at, feed_follows.user_id, feed_follows.feed_id, u1.name AS follower_name, u2.name AS owner_name, feeds.name AS feed_name FROM feed_follows
-INNER JOIN users as u1 ON u1.id = feed_follows.user_id
+SELECT
+  feed_follows.id, feed_follows.created_at, feed_follows.updated_at, feed_follows.user_id, feed_follows.feed_id,
+  users.name AS owner_name,
+  feeds.name AS feed_name
+FROM feed_follows
 INNER JOIN feeds ON feeds.id = feed_follows.feed_id
-INNER JOIN users as u2 ON u2.id = feeds.user_id
-WHERE u1.name = $1
+INNER JOIN users as users ON users.id = feeds.user_id
+WHERE feed_follows.user_id = $1
 `
 
 type GetFeedFollowsForUserRow struct {
-	ID           uuid.UUID
-	CreatedAt    time.Time
-	UpdatedAt    time.Time
-	UserID       uuid.UUID
-	FeedID       uuid.UUID
-	FollowerName string
-	OwnerName    string
-	FeedName     string
+	ID        uuid.UUID
+	CreatedAt time.Time
+	UpdatedAt time.Time
+	UserID    uuid.UUID
+	FeedID    uuid.UUID
+	OwnerName string
+	FeedName  string
 }
 
-func (q *Queries) GetFeedFollowsForUser(ctx context.Context, name string) ([]GetFeedFollowsForUserRow, error) {
-	rows, err := q.db.QueryContext(ctx, getFeedFollowsForUser, name)
+func (q *Queries) GetFeedFollowsForUser(ctx context.Context, userID uuid.UUID) ([]GetFeedFollowsForUserRow, error) {
+	rows, err := q.db.QueryContext(ctx, getFeedFollowsForUser, userID)
 	if err != nil {
 		return nil, err
 	}
@@ -103,7 +105,6 @@ func (q *Queries) GetFeedFollowsForUser(ctx context.Context, name string) ([]Get
 			&i.UpdatedAt,
 			&i.UserID,
 			&i.FeedID,
-			&i.FollowerName,
 			&i.OwnerName,
 			&i.FeedName,
 		); err != nil {
